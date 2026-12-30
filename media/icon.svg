@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A solid hexagon with a ">_" prompt cut out. VS Code uses only the shape and applies the theme's color. -->
+  <mask id="prompt" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <path fill="#fff" d="M0 0h24v24H0z"/>
+    <path fill="none" stroke="#000" stroke-width="1.9" d="M8 8.5 11.5 12 8 15.5M13 15.5h3.5"/>
+  </mask>
+  <path mask="url(#prompt)" fill="#000" stroke="#000" stroke-width="3" d="M12 3.2 19.6 7.6v8.8L12 20.8 4.4 16.4V7.6z"/>
+</svg>

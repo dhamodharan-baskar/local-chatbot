@@ -1,0 +1,208 @@
+body {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px;
+  font-family: var(--vscode-font-family);
+  color: var(--vscode-foreground);
+  background-color: var(--vscode-background);
+}
+#app {
+  height: calc(100vh - 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#messages {
+  flex: 1;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+.msg {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 88%;
+  overflow-wrap: anywhere;
+  padding: 10px;
+  margin: 8px 0;
+}
+/* Questions sit on the right, answers on the left. */
+.user {
+  margin-left: auto;
+  border-right: 3px solid var(--vscode-button-background);
+}
+.assistant {
+  margin-right: auto;
+  border-left: 3px solid var(--vscode-focusBorder);
+}
+/* Fixed width while waiting, so the bubble doesn't resize with each phrase. */
+.assistant:has(.loader) {
+  width: 88%;
+}
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 85px;
+  padding: 9px;
+  color: var(--vscode-input-foreground);
+  /* The whole chat has one background; not every theme defines an input border. */
+  background-color: transparent;
+  border: 1px solid var(--vscode-input-border, var(--vscode-panel-border));
+  resize: vertical;
+}
+button {
+  padding: 8px 14px;
+  color: var(--vscode-button-foreground);
+  background-color: var(--vscode-button-background);
+  border: 0;
+  cursor: pointer;
+}
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  gap: 8px;
+}
+.secondary {
+  background-color: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+}
+#status {
+  flex: 1;
+}
+.badge {
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+#attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#attachments:not(:empty) {
+  margin-bottom: 8px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  border-radius: 10px;
+  color: var(--vscode-badge-foreground);
+  background-color: var(--vscode-badge-background);
+}
+.chip-label {
+  overflow: hidden;
+  padding-left: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chip button {
+  padding: 3px 8px;
+  color: inherit;
+  background: none;
+}
+.composer {
+  position: relative;
+}
+#menu {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  max-height: 220px;
+  overflow-y: auto;
+  margin-bottom: 4px;
+  color: var(--vscode-editorSuggestWidget-foreground);
+  background-color: var(--vscode-editorSuggestWidget-background);
+  border: 1px solid var(--vscode-editorSuggestWidget-border);
+  border-radius: 5px;
+}
+.menu-option {
+  display: flex;
+  gap: 10px;
+  padding: 6px 9px;
+  cursor: pointer;
+}
+.menu-option > span:first-child {
+  flex-shrink: 0;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.menu-description {
+  overflow: hidden;
+  opacity: 0.75;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.menu-option[aria-selected="true"] {
+  color: var(--vscode-editorSuggestWidget-selectedForeground);
+  background-color: var(--vscode-editorSuggestWidget-selectedBackground);
+}
+.error {
+  color: var(--vscode-errorForeground);
+}
+@media (max-width: 600px) {
+  #app {
+    padding: 8px;
+  }
+  textarea {
+    min-height: 60px;
+  }
+}
+.loader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: normal;
+  color: var(--vscode-descriptionForeground);
+}
+.loader-dots {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 4px;
+}
+.loader-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--vscode-button-background);
+  animation: loader-bounce 1.2s ease-in-out infinite;
+}
+.loader-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.loader-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.loader-elapsed {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+}
+@keyframes loader-bounce {
+  0%, 60%, 100% {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader-dots span {
+    animation: none;
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "name": "local-qwen-coding-assistant",
+  "displayName": "Local Qwen Coding Assistant",
+  "description": "Local-first VS Code coding assistant powered by Qwen through Ollama.",
+  "version": "0.1.0",
+  "publisher": "local-dev",
+  "engines": {
+    "vscode": "^1.106.0"
+  },
+  "activationEvents": [
+    "onView:localQwen.chatView",
+    "onCommand:localQwen.openChat",
+    "onCommand:localQwen.readMarkdownInstructions",
+    "onCommand:localQwen.explainSelection"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "localQwen.openChat",
+        "title": "Local Qwen: Open Chat"
+      },
+      {
+        "command": "localQwen.attachFiles",
+        "title": "Local Qwen: Attach Files"
+      },
+      {
+        "command": "localQwen.readMarkdownInstructions",
+        "title": "Local Qwen: Read Markdown Instructions"
+      },
+      {
+        "command": "localQwen.explainSelection",
+        "title": "Local Qwen: Explain Selection"
+      },
+      {
+        "command": "localQwen.editFile",
+        "title": "Local Qwen: Edit File"
+      },
+      {
+        "command": "localQwen.summarizeChanges",
+        "title": "Local Qwen: Summarize Changes"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "local-qwen-chat",
+          "title": "Local Qwen",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "local-qwen-chat": [
+        {
+          "id": "localQwen.chatView",
+          "name": "Chat",
+          "type": "webview"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Local Qwen Assistant",
+      "properties": {
+        "localQwen.ollamaUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:11434",
+          "description": "Ollama base URL"
+        },
+        "localQwen.model": {
+          "type": "string",
+          "default": "qwen2.5-coder:14b",
+          "description": "Installed Ollama model tag"
+        },
+        "localQwen.visionModel": {
+          "type": "string",
+          "default": "qwen2.5vl:7b",
+          "description": "Installed Ollama model used instead of the main model when a question includes images"
+        },
+        "localQwen.contextTokens": {
+          "type": "number",
+          "default": 16384,
+          "minimum": 4096,
+          "maximum": 131072,
+          "description": "Context window in tokens. Larger values fit more file content but use more memory. Do not exceed the model's own limit (32768 for qwen2.5-coder)."
+        },
+        "localQwen.includeActiveFile": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include active editor file"
+        },
+        "localQwen.includeOpenFiles": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include other open text files"
+        },
+        "localQwen.maxContextCharacters": {
+          "type": "number",
+          "default": 30000,
+          "minimum": 1000,
+          "maximum": 100000,
+          "description": "Maximum characters included per file"
+        },
+        "localQwen.maxOpenFiles": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Maximum number of other open files sent as context"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.5.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/local-dev/local-qwen-coding-assistant.git"
+  },
+  "bugs": {
+    "url": "https://github.com/local-dev/local-qwen-coding-assistant/issues"
+  },
+  "license": "MIT",
+  "keywords": [
+    "vscode",
+    "coding",
+    "assistant",
+    "qwen",
+    "ollama"
+  ],
+  "dependencies": {
+    "unpdf": "^3.1.1"
+  }
+}
